@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+
+set_and_check(XORGPROTO_INCLUDE_DIR "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+
+include("${CMAKE_CURRENT_LIST_DIR}/xorgprotoTargets.cmake")
+
+if(TARGET xorgproto::xorgproto)
+    set_target_properties(xorgproto::xorgproto PROPERTIES
+        XORGPROTO_INCLUDE_DIR "${XORGPROTO_INCLUDE_DIR}"
+        XORGPROTO_GENERATED_INCLUDE_DIR "${XORGPROTO_INCLUDE_DIR}")
+endif()
+
+check_required_components(xorgproto)
